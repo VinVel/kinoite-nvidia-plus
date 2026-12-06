@@ -32,14 +32,18 @@ modules:
         - btop
         - kontainer
         - wine
+        - https://download.onlyoffice.com/repo/centos/main/noarch/onlyoffice-repo.noarch.rpm
 
-        # nvidia toolkit for containers
+        # nvidia specifc packages
         - nvidia-container-toolkit
         - nvidia-container-toolkit-base
         - libnvidia-container-tools
         - libnvidia-container1
-        - cuda-toolkit # extra cuda tools
-
+      install-weak-deps: true
+      skip-unavailable: false
+      skip-broken: false
+      allow-erasing: false
+      no-gpgchecks: false
     group-install:
       packages:
         - vlc
@@ -63,7 +67,16 @@ modules:
         - kwrite
         - krdc
         - htop
-
+  
+  - type: dnf
+    install:
+      packages:
+        - onlyoffice-desktopeditors # this needs to be seperate from the repo installation above
+      install-weak-deps: true
+      skip-unavailable: false
+      skip-broken: false
+      allow-erasing: false
+      no-gpgchecks: false
 
   - type: default-flatpaks
     configurations:
