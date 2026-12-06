@@ -91,6 +91,18 @@ modules:
           - org.gnome.Snapshot
           - com.github.finefindus.eyedropper
 
+  - type: systemd
+    system:
+      disabled:
+        - NetworkManager-wait-online.service
+    user:
+      enabled:
+        - podman-auto-update.timer
+
+  - type: brew
+    nofile-limits: true # increase nofile limits
+    brew-analytics: false # disable telemetry
+
   # Keep the Kinoite desktop, but replace its stock kernel with the matching
   # signed OGC kernel and prebuilt modules. All three images must agree on kver.
   # Update the ogc-45 tags when image-version changes; the script rejects a mismatch.
