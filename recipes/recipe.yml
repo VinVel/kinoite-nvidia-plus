@@ -85,11 +85,12 @@ modules:
         install: # system flatpaks we want all users to have and not remove
           - it.mijorus.gearlever
           - org.gtk.Gtk3theme.Breeze
-      - scope: user # Also add Flathub user repo, but no user packages
+      - scope: user # Also add Flathub user repo
         install:
           - com.github.k4zmu2a.spacecadetpinball
           - org.gnome.Snapshot
           - com.github.finefindus.eyedropper
+          - io.github.getnf.embellish
 
   - type: systemd
     system:
