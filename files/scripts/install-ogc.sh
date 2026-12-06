@@ -46,7 +46,7 @@ dnf5 install -y /tmp/ogc-kernel-rpms/kernel-[0-9]*.rpm \
     /tmp/ogc-kernel-rpms/kernel-modules-*.rpm \
     /tmp/ogc-kernel-rpms/kernel-devel-*.rpm
 
-addons="$(find_rpm /tmp/ogc-common/common 'ublue-os-akmods-addons-*.rpm')"
+addons="$(find_rpm /tmp/ogc-common/ublue-os 'ublue-os-akmods-addons-*.rpm')"
 kvmfr_common="$(find_rpm /tmp/ogc-extra/extra 'kvmfr-*.rpm')"
 if [[ -z "$addons" || -z "$kvmfr_common" ]]; then
     echo "Missing akmods support or kvmfr userspace RPM" >&2
