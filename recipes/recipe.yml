@@ -28,9 +28,15 @@ modules:
       packages:
         - brave-browser
         - nomacs # Gwenview sucks
-        - btop
+        - btop # better htop
         - kontainer
         - wine
+        - krdc
+        - policycoreutils-python-utils
+        - setroubleshoot-server
+        - kleopatra
+        - kalk
+
         - https://download.onlyoffice.com/repo/centos/main/noarch/onlyoffice-repo.noarch.rpm
 
         # nvidia specifc packages
@@ -64,7 +70,6 @@ modules:
         - firefox # Firefox sucks
         - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
         - kwrite
-        - krdc
         - htop
   
   - type: dnf
