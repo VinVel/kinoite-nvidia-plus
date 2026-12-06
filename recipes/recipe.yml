@@ -23,7 +23,6 @@ modules:
         - https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
         - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
         - https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-container-toolkit.repo
-        - https://developer.download.nvidia.com/compute/cuda/repos/fedora44/x86_64/cuda-fedora44.repo # cuda toolkit is not available for f45 yet, manual update required.
       nonfree: rpmfusion
     install:
       packages:
