@@ -1,13 +1,13 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 # image will be published to ghcr.io/<user>/<name>
-name: template
+name: kinoite-nvidia-plus
 # description will be included in the image's metadata
-description: This is my personal OS image.
+description: A minimal custom image based on ublue-os/kinoite-main with nvidia drivers and some default apps switched.
 
 # the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/ublue-os/silverblue-main
-image-version: latest # You can pin to a specific version of Fedora as well
+base-image: ghcr.io/ublue-os/kinoite-main
+image-version: 45 # You can pin to a specific version of Fedora as well
 
 # module configuration, executed in order
 # you can include multiple instances of the same module
@@ -19,17 +19,43 @@ modules:
 
   - type: dnf
     repos:
-      copr:
-        - atim/starship
+      files:
+        - https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
+        - https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-container-toolkit.repo
+        - https://developer.download.nvidia.com/compute/cuda/repos/fedora44/x86_64/cuda-fedora44.repo # cuda toolkit is not available for f45 yet, manual update required.
+      nonfree: rpmfusion
     install:
       packages:
-        - micro
-        - starship
+        - brave-browser
+        - nomacs # Gwenview sucks
+
+        # nvidia toolkit for containers
+        - nvidia-container-toolkit
+        - nvidia-container-toolkit-base
+        - libnvidia-container-tools
+        - libnvidia-container1
+        - cuda-toolkit # extra cuda tools
+
+    group-install:
+      packages:
+        - vlc
+        - container-management
+        - c-development
+      with-optional: false
+      install-weak-deps: true
+      skip-unavailable: false
+      skip-broken: false
+      allow-erasing: false
+      no-gpgchecks: false
+    group-remove:
+      packages:
+        - kde-media
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
         # "firefox" is the main package, "firefox-langpacks" is a dependency
-        - firefox
+        - firefox # Firefox sucks
         - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
 
   - type: default-flatpaks
@@ -38,8 +64,26 @@ modules:
         scope: system
         # If no repo information is specified, Flathub will be used by default
         install: # system flatpaks we want all users to have and not remove
-          - org.mozilla.firefox
-          - org.gnome.Loupe
+          - io.github.DenysMb.Kontainer
+          - it.mijorus.gearlever
+          - org.gtk.Gtk3theme.Breeze
       - scope: user # Also add Flathub user repo, but no user packages
+        install:
+          - com.github.k4zmu2a.spacecadetpinball
+          - org.gnome.Snapshot
+          - com.github.finefindus.eyedropper
+
+  # Keep the Kinoite desktop, but replace its stock kernel with the matching
+  # signed OGC kernel and prebuilt modules. All three images must agree on kver.
+  # Update the ogc-45 tags when image-version changes; the script rejects a mismatch.
+  - type: containerfile
+    snippets:
+      - |
+        RUN --mount=type=bind,from=ghcr.io/ublue-os/akmods:ogc-45,src=/kernel-rpms,dst=/tmp/ogc-kernel-rpms \
+            --mount=type=bind,from=ghcr.io/ublue-os/akmods:ogc-45,src=/rpms,dst=/tmp/ogc-common \
+            --mount=type=bind,from=ghcr.io/ublue-os/akmods-extra:ogc-45,src=/rpms,dst=/tmp/ogc-extra \
+            --mount=type=bind,from=ghcr.io/ublue-os/akmods-nvidia-open:ogc-45,src=/rpms,dst=/tmp/ogc-nvidia \
+            --mount=type=bind,from=stage-files,src=/files/scripts/install-ogc.sh,dst=/tmp/install-ogc.sh \
+            bash /tmp/install-ogc.sh
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
