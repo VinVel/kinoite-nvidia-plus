@@ -29,6 +29,9 @@ modules:
       packages:
         - brave-browser
         - nomacs # Gwenview sucks
+        - btop
+        - kontainer
+        - wine
 
         # nvidia toolkit for containers
         - nvidia-container-toolkit
@@ -57,6 +60,10 @@ modules:
         # "firefox" is the main package, "firefox-langpacks" is a dependency
         - firefox # Firefox sucks
         - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+        - kwrite
+        - krdc
+        - htop
+
 
   - type: default-flatpaks
     configurations:
@@ -64,7 +71,6 @@ modules:
         scope: system
         # If no repo information is specified, Flathub will be used by default
         install: # system flatpaks we want all users to have and not remove
-          - io.github.DenysMb.Kontainer
           - it.mijorus.gearlever
           - org.gtk.Gtk3theme.Breeze
       - scope: user # Also add Flathub user repo, but no user packages
