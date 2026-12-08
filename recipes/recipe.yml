@@ -36,6 +36,10 @@ modules:
         - setroubleshoot-server
         - kleopatra
         - kalk
+        - watchgnupg
+        - plasma-oxygen
+        - bibata-cursor-theme
+        - okular
 
         - https://download.onlyoffice.com/repo/centos/main/noarch/onlyoffice-repo.noarch.rpm
 
