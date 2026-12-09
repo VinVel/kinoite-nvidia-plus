@@ -40,6 +40,8 @@ modules:
         - plasma-oxygen
         - bibata-cursor-theme
         - okular
+        - restic
+        - rclone
 
         - https://download.onlyoffice.com/repo/centos/main/noarch/onlyoffice-repo.noarch.rpm
 
@@ -58,6 +60,8 @@ modules:
         - vlc
         - container-management
         - c-development
+        - virtualization
+        - development-tools
       with-optional: false
       install-weak-deps: true
       skip-unavailable: false
